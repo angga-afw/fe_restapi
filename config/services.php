@@ -3,7 +3,7 @@
 return [
 
     'pengguna' => [
-        'url' => env('PENGGUNA_API_URL', 'http://localhost:4000'),
+        'url' => env('PENGGUNA_API_URL'),
     ],
 
     /*
