@@ -1,0 +1,17 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Force HTTPS (optional, recommended)
+    # RewriteCond %{HTTPS} !=on
+    # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # Redirect requests to the /public folder silently
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ /public/$1 [L,QSA]
+</IfModule>
+
+# Block direct access to sensitive root files like .env and composer.json
+<FilesMatch "^\.env|composer\.(json|lock)|package\.json|artisan$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
